@@ -25,8 +25,8 @@ just the context logic and a terminal REPL to drive it.
                                          │
                                          ▼
                                  ┌───────────────┐
-                                 │   LLM API     │  (Anthropic; swap llm.py
-                                 └───────┬───────┘   for OpenAI/Gemini)
+                                 │   LLM API     │  (Gemini free tier; swap llm.py
+                                 └───────┬───────┘   for Anthropic/OpenAI)
                                          │ reply
                                          ▼
                          append reply to window
@@ -41,13 +41,13 @@ just the context logic and a terminal REPL to drive it.
 ## Files
 - `memory.py` — the deliverable. `ContextManager`: trigger logic, prompt
   assembly, tiered state. Provider-agnostic.
-- `llm.py` — thin Anthropic wrapper + a `MockLLM` for dry runs.
+- `llm.py` — thin Gemini REST wrapper (stdlib only, no pip installs) + a `MockLLM` for dry runs. Reads `GEMINI_API_KEY` from the environment; never hardcode keys.
 - `main.py` — terminal REPL that logs every context decision.
 
 ## Run
 ```bash
-pip install anthropic
-export ANTHROPIC_API_KEY=sk-ant-...
+# no install needed — stdlib only
+export GEMINI_API_KEY=AIza...   # key from aistudio.google.com
 python main.py            # live
 python main.py --mock     # dry run, no key, no tokens (DON'T submit as real log)
 ```

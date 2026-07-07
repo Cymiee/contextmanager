@@ -13,7 +13,7 @@ from __future__ import annotations
 import sys
 
 from memory import ContextManager, estimate_tokens
-from llm import AnthropicLLM, MockLLM
+from llm import GeminiLLM, MockLLM
 
 
 def banner(text: str) -> None:
@@ -22,7 +22,7 @@ def banner(text: str) -> None:
 
 def main() -> None:
     mock = "--mock" in sys.argv
-    llm = MockLLM() if mock else AnthropicLLM()
+    llm = MockLLM() if mock else GeminiLLM()
     cm = ContextManager()
 
     # full history kept ONLY to compute the naive-baseline comparison.
